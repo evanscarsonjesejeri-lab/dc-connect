@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Registration | DC Connect</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <img src="assets/dc-logo.png" alt="DC Logo" class="logo">
+    <h1>Visitor Registration</h1>
+  </header>
+
+  <main class="container">
+    <form id="visitorForm">
+      <input type="text" name="fullName" placeholder="Full Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="email" name="email" placeholder="Email (Optional)">
+      <select name="firstTime" required>
+        <option value="">First-time Visitor?</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+      <select name="wantsVisit" required>
+        <option value="">Want a follow-up visit?</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+      <select name="isStudent" required>
+        <option value="">Are you a student?</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+      <input type="text" name="service" placeholder="Service Attended">
+      <textarea name="prayerRequest" placeholder="Prayer Request (Optional)"></textarea>
+      <button type="submit" class="btn-primary">Submit</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 DominionCity Global Church
+  </footer>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const visitorForm = document.getElementById('visitorForm');
+    visitorForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      await submitVisitorForm(new FormData(visitorForm));
+    });
+  </script>
+</body>
+</html>

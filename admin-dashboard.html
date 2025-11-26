@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | DC Connect</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    background-color: #f5f7fa;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background-color: #1c3d6d;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .header img.logo {
+    height: 50px;
+  }
+
+  main.container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .section {
+    margin-bottom: 40px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  th, td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+  }
+
+  th {
+    background-color: #1c3d6d;
+    color: white;
+    font-weight: 600;
+  }
+
+  .analytics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .chart-card {
+    flex: 1;
+    min-width: 280px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  button.upload-btn {
+    background-color: #1c3d6d;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button.upload-btn:hover {
+    background-color: #16325a;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <img src="assets/dc-logo.png" alt="DC Logo" class="logo">
+    <h1>Admin Dashboard</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- Visitor Table Section -->
+    <section class="section">
+      <h2>Visitors Overview</h2>
+      <table id="visitorsTable">
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>First Time</th>
+            <th>Wants Visit</th>
+            <th>Assigned Leader</th>
+            <th>Follow-up Status</th>
+            <th>Will Return</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="8">Loading visitors...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Leader Table Section -->
+    <section class="section">
+      <h2>Leaders Overview</h2>
+      <table id="leadersTable">
+        <thead>
+          <tr>
+            <th>Leader Name</th>
+            <th>Assigned Visitors</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="2">Loading leaders...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Analytics Charts Section -->
+    <section class="section">
+      <h2>Analytics</h2>
+      <div class="analytics">
+        <div class="chart-card" id="chartVisitors"></div>
+        <div class="chart-card" id="chartFollowups"></div>
+        <div class="chart-card" id="chartLeaders"></div>
+      </div>
+    </section>
+
+    <!-- Logo Upload Section -->
+    <section class="section">
+      <h2>Upload Church Logo</h2>
+      <form id="logoUploadForm" enctype="multipart/form-data">
+        <input type="file" name="logo" accept="image/*" required>
+        <button type="submit" class="upload-btn">Upload Logo</button>
+      </form>
+      <p id="logoUploadStatus"></p>
+    </section>
+
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

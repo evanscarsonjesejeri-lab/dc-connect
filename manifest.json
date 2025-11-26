@@ -1,0 +1,22 @@
+{
+  "name": "DC Connect",
+  "short_name": "DCConnect",
+  "description": "Stay connected with DominionCity Global Church. Register visits, receive follow-ups, and track analytics.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0B3D91",
+  "theme_color": "#0B3D91",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/dc-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/dc-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

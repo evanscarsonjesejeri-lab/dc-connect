@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leader Login | DC Connect</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background-color: #fff;
+      padding: 50px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h1 {
+      color: #1c3d6d;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+    input {
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    input:focus {
+      border-color: #ff6f00;
+      outline: none;
+      box-shadow: 0 0 8px rgba(255, 111, 0, 0.3);
+    }
+    .btn-primary {
+      background-color: #ff6f00;
+      color: #fff;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #e65c00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    @media (max-width: 480px) {
+      .container { padding: 30px 20px; }
+      h1 { font-size: 1.5rem; }
+      input { padding: 12px 14px; }
+      .btn-primary { padding: 12px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <img src="assets/dc-logo.png" alt="DC Logo" style="width:100px; margin-bottom:20px;">
+    <h1>Leader Login</h1>
+    <form id="leaderLoginForm">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+  </main>
+
+  <script type="module">
+    import { loginLeader } from './app.js';
+
+    const leaderForm = document.getElementById('leaderLoginForm');
+    leaderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = leaderForm.email.value.trim();
+      const password = leaderForm.password.value.trim();
+      if (!email || !password) { alert('Please enter email and password'); return; }
+      await loginLeader(email, password);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics | DC Connect</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    background-color: #f5f7fa;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background-color: #1c3d6d;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .header img.logo {
+    height: 50px;
+  }
+
+  main.container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .section {
+    margin-bottom: 40px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .charts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .chart-card {
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    background-color: white;
+  }
+
+  canvas {
+    max-width: 100%;
+    height: 250px;
+  }
+
+  .chart-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #1c3d6d;
+  }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <img src="assets/dc-logo.png" alt="DC Logo" class="logo">
+    <h1>Analytics Dashboard</h1>
+  </header>
+
+  <main class="container">
+
+    <section class="section">
+      <h2 class="chart-title">Visitor Retention Rate</h2>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <canvas id="retentionChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="newVsReturningChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="chart-title">Follow-up Status</h2>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <canvas id="followupStatusChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="willReturnChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="chart-title">Leader Performance</h2>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <canvas id="leaderPerformanceChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Example charts with dummy data — will be replaced with real Firebase data in app.js
+
+    const retentionCtx = document.getElementById('retentionChart').getContext('2d');
+    const retentionChart = new Chart(retentionCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Retained', 'Not Retained'],
+        datasets: [{
+          label: 'Retention Rate',
+          data: [70, 30],
+          backgroundColor: ['#1c3d6d', '#f2a541'],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+
+    const newReturningCtx = document.getElementById('newVsReturningChart').getContext('2d');
+    const newReturningChart = new Chart(newReturningCtx, {
+      type: 'bar',
+      data: {
+        labels: ['New Visitors', 'Returning Visitors'],
+        datasets: [{
+          label: 'Visitors',
+          data: [120, 80],
+          backgroundColor: ['#1c3d6d', '#f2a541']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const followupCtx = document.getElementById('followupStatusChart').getContext('2d');
+    const followupChart = new Chart(followupCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Good Response', 'Bad Response', 'No Response'],
+        datasets: [{
+          data: [60, 25, 15],
+          backgroundColor: ['#1c3d6d', '#f2a541', '#d9534f']
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    const willReturnCtx = document.getElementById('willReturnChart').getContext('2d');
+    const willReturnChart = new Chart(willReturnCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Yes', 'No'],
+        datasets: [{
+          data: [65, 35],
+          backgroundColor: ['#1c3d6d', '#d9534f']
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    const leaderCtx = document.getElementById('leaderPerformanceChart').getContext('2d');
+    const leaderChart = new Chart(leaderCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Leader 1', 'Leader 2', 'Leader 3', 'Leader 4'],
+        datasets: [{
+          label: 'Visitors Assigned',
+          data: [20, 15, 25, 10],
+          backgroundColor: '#1c3d6d'
+        }]
+      },
+      options: { responsive: true }
+    });
+  </script>
+
+</body>
+</html>

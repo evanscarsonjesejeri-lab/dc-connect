@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leader Dashboard | DC Connect</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f5f7fa;
+  }
+
+  .header {
+    background-color: #1c3d6d; /* DC main color */
+    color: #fff;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .header .logo {
+    width: 60px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .container {
+    padding: 30px 40px;
+    max-width: 1000px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  h2 {
+    color: #1c3d6d;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+  }
+
+  th {
+    background-color: #ff6f00; /* DC accent color */
+    color: #fff;
+    font-weight: 600;
+  }
+
+  tr:hover {
+    background-color: #f0f4ff;
+  }
+
+  .btn-update {
+    background-color: #ff6f00;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.3s;
+  }
+
+  .btn-update:hover {
+    background-color: #e65c00;
+  }
+
+  .empty-msg {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 30px 0;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 20px;
+      margin: 10px;
+    }
+
+    th, td {
+      font-size: 0.85rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <img src="assets/dc-logo.png" alt="DC Logo" class="logo">
+    <h1>Leader Dashboard</h1>
+  </header>
+
+  <main class="container" id="leaderDashboard">
+    <h2>Assigned Visitors</h2>
+    <div id="visitorsList">
+      <p class="empty-msg">Loading assigned visitors...</p>
+    </div>
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Sample JS to render assigned visitors (replace with Firebase logic)
+    const visitorsList = document.getElementById('visitorsList');
+
+    function renderVisitors(visitors) {
+      if (!visitors || visitors.length === 0) {
+        visitorsList.innerHTML = '<p class="empty-msg">No assigned visitors yet.</p>';
+        return;
+      }
+
+      let html = `<table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>First Visit</th>
+            <th>Wants Visit</th>
+            <th>Service</th>
+            <th>Prayer Request</th>
+            <th>Follow-up Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>`;
+      
+      visitors.forEach(v => {
+        html += `<tr>
+          <td>${v.fullName}</td>
+          <td>${v.phone}</td>
+          <td>${v.firstTime ? 'Yes' : 'No'}</td>
+          <td>${v.wantsVisit ? 'Yes' : 'No'}</td>
+          <td>${v.service}</td>
+          <td>${v.prayerRequest || '-'}</td>
+          <td>${v.followupStatus || '-'}</td>
+          <td><button class="btn-update" onclick="updateFollowup('${v.id}')">Update</button></td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      visitorsList.innerHTML = html;
+    }
+
+    // Replace this with actual Firebase fetch
+    const sampleVisitors = [
+      {id:'1', fullName:'John Doe', phone:'+254712345678', firstTime:true, wantsVisit:true, service:'Sunday 1', prayerRequest:'Pray for job', followupStatus:'Pending'},
+      {id:'2', fullName:'Jane Smith', phone:'+254798765432', firstTime:false, wantsVisit:false, service:'Sunday 2', prayerRequest:'-', followupStatus:'Pending'}
+    ];
+    renderVisitors(sampleVisitors);
+
+    function updateFollowup(visitorId) {
+      alert(`Open follow-up form for visitor ID: ${visitorId}`);
+      // Implement follow-up modal or page redirect here
+    }
+  </script>
+</body>
+</html>
